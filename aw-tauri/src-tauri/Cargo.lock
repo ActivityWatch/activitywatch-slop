@@ -356,7 +356,6 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 [[package]]
 name = "aw-client-rust"
 version = "0.1.0"
-source = "git+https://github.com/ActivityWatch/aw-server-rust.git?branch=master#113752ddbf27fd323dc930907b67030c7a647413"
 dependencies = [
  "aw-models",
  "aw-transform",
@@ -378,16 +377,16 @@ dependencies = [
 [[package]]
 name = "aw-datastore"
 version = "0.1.0"
-source = "git+https://github.com/ActivityWatch/aw-server-rust.git?branch=master#113752ddbf27fd323dc930907b67030c7a647413"
 dependencies = [
  "aw-models",
  "aw-transform",
  "chrono",
+ "crossbeam-channel",
  "dirs 6.0.0",
  "log",
- "mpsc_requests",
  "regex",
  "rusqlite",
+ "rustix",
  "serde",
  "serde_json",
 ]
@@ -395,7 +394,6 @@ dependencies = [
 [[package]]
 name = "aw-models"
 version = "0.1.0"
-source = "git+https://github.com/ActivityWatch/aw-server-rust.git?branch=master#113752ddbf27fd323dc930907b67030c7a647413"
 dependencies = [
  "chrono",
  "log",
@@ -407,7 +405,6 @@ dependencies = [
 [[package]]
 name = "aw-query"
 version = "0.1.0"
-source = "git+https://github.com/ActivityWatch/aw-server-rust.git?branch=master#113752ddbf27fd323dc930907b67030c7a647413"
 dependencies = [
  "aw-datastore",
  "aw-models",
@@ -423,7 +420,6 @@ dependencies = [
 [[package]]
 name = "aw-server"
 version = "0.14.0"
-source = "git+https://github.com/ActivityWatch/aw-server-rust.git?branch=master#113752ddbf27fd323dc930907b67030c7a647413"
 dependencies = [
  "android_logger",
  "aw-client-rust",
@@ -434,6 +430,7 @@ dependencies = [
  "chrono",
  "clap",
  "dirs 6.0.0",
+ "embed-resource",
  "fern",
  "gethostname",
  "jemallocator",
@@ -508,7 +505,6 @@ dependencies = [
 [[package]]
 name = "aw-transform"
 version = "0.1.0"
-source = "git+https://github.com/ActivityWatch/aw-server-rust.git?branch=master#113752ddbf27fd323dc930907b67030c7a647413"
 dependencies = [
  "aw-models",
  "chrono",
@@ -3168,15 +3164,6 @@ dependencies = [
  "log",
  "wasi",
  "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "mpsc_requests"
-version = "0.3.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fd820d6682abb7a602c084e779aaf8052365bc2d25cd36afe81eee69a75484ae"
-dependencies = [
- "crossbeam-channel",
 ]
 
 [[package]]

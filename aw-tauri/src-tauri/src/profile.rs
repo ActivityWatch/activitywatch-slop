@@ -14,6 +14,10 @@
 //! plus `-`/`_`, at most 32 chars, so a profile is always a safe path segment.
 
 pub const DEFAULT_PROFILE: &str = "default";
+/// Slop edition build identity: the no-flag/no-env fallback. DEFAULT_PROFILE
+/// still means "the ordinary install" for suffix/dir/lockfile logic, so a slop
+/// build never shares dirs or a lockfile with a standard install.
+pub const BUILD_PROFILE: &str = "slop";
 pub const TESTING_PROFILE: &str = "testing";
 pub const ENV_VAR: &str = "AW_PROFILE";
 
@@ -80,7 +84,7 @@ fn resolve_profile_from(
             validate_profile(&name)?;
             Ok(name)
         }
-        None => Ok(DEFAULT_PROFILE.to_string()),
+        None => Ok(BUILD_PROFILE.to_string()),
     }
 }
 
@@ -101,7 +105,7 @@ pub fn export_profile(profile: &str) {
 pub fn current_profile() -> String {
     match std::env::var(ENV_VAR) {
         Ok(name) if validate_profile(&name).is_ok() => name,
-        _ => DEFAULT_PROFILE.to_string(),
+        _ => BUILD_PROFILE.to_string(),
     }
 }
 
@@ -213,7 +217,7 @@ mod tests {
     fn test_resolve_profile() {
         assert_eq!(
             resolve_profile_from(None, false, None).unwrap(),
-            DEFAULT_PROFILE
+            BUILD_PROFILE // slop edition fallback
         );
         assert_eq!(
             resolve_profile_from(None, true, None).unwrap(),

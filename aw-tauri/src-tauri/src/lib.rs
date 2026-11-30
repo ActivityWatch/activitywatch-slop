@@ -774,18 +774,20 @@ impl Default for UserConfig {
         // On non-Linux platforms, use traditional watchers
         #[cfg(not(target_os = "linux"))]
         let modules = vec!["aw-watcher-afk", "aw-watcher-window"];
-        let modules = modules
+        let modules: Vec<ModuleEntry> = modules
             .into_iter()
             .map(|name| ModuleEntry::Simple(name.to_string()))
             .collect();
 
         UserConfig {
-            port: 5600,
+            port: 5699, // slop edition
             discovery_paths,
+            // slop edition: mirror mode. No login item and no watchers by default;
+            // data comes from scripts/mirror-prod.py. Opt in via config.toml.
             autostart: AutostartConfig {
-                enabled: true,
+                enabled: false,
                 minimized: true,
-                modules,
+                modules: { drop(modules); Vec::new() },
             },
             module_args: BTreeMap::new(),
             updates: UpdatesConfig {
@@ -1286,6 +1288,9 @@ pub fn run() {
                     .app_name(app_name)
                     .args(["--profile", cli_args.profile.as_str()]);
             }
+            // slop edition: own login-item identity, distinct from a standard
+            // build launched as `--profile slop`.
+            builder = builder.app_name(format!("aw-tauri-{}-edition", profile::BUILD_PROFILE));
             #[cfg(target_os = "macos")]
             {
                 builder = builder.macos_launcher(if profile::is_default(&cli_args.profile) {
@@ -1584,7 +1589,9 @@ pub fn run() {
             // Check for updates in the background
             let handle = app.handle().clone();
             tauri::async_runtime::spawn(async move {
-                if updates_disabled_via_env() {
+                // slop edition: no updater channel yet (needs its own endpoint +
+                // signing keypair, see SLOP.md). Never consume the standard manifest.
+                if true || updates_disabled_via_env() {
                     info!("Update check disabled via AW_DISABLE_AUTO_UPDATE");
                     return;
                 }
@@ -1742,7 +1749,7 @@ mod tests {
     #[test]
     fn startup_file_read_uses_defaults_for_utf16_and_loads_utf8() {
         let mut config = UserConfig::default();
-        config.port = 5699;
+        config.port = 5698;
         let source = toml::to_string(&config).unwrap();
         for utf16 in [false, true] {
             let bytes: Vec<u8> = if utf16 {
@@ -1767,7 +1774,7 @@ mod tests {
             let preserved = std::fs::read(&path).unwrap();
             std::fs::remove_file(&path).unwrap();
             assert_eq!(malformed, utf16);
-            assert_eq!(loaded.port, if utf16 { 5600 } else { 5699 });
+            assert_eq!(loaded.port, if utf16 { 5699 } else { 5698 });
             assert_eq!(preserved, bytes, "loading must not rewrite the user's file");
         }
     }

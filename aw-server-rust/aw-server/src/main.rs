@@ -415,7 +415,8 @@ async fn main() -> Result<(), rocket::Error> {
                 if opts.testing || cfg!(debug_assertions) {
                     "testing".to_string()
                 } else {
-                    "default".to_string()
+                    // slop edition build identity
+                    "slop".to_string()
                 }
             }
         },
