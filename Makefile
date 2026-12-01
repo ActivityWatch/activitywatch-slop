@@ -6,7 +6,7 @@ TAURI_BIN := aw-tauri/src-tauri/target/debug/aw-tauri
 build: build-webui build-tauri
 
 build-webui:
-	cd aw-webui && npm ci --no-audit --no-fund && npm run build
+	cd aw-webui && npm ci --no-audit --no-fund && $(MAKE) build
 
 build-tauri:
 	cd aw-tauri && npm ci --no-audit --no-fund && $(MAKE) src-tauri/icons/icon.png
