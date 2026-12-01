@@ -13,7 +13,8 @@ properly reviewed PRs.
 1. **Commit to master.** No PRs needed. CI has to stay green on build plus
    smoke test, and that is the only gate.
 2. **Isolation is the guardrail.** Slop is its own edition: profile `slop`,
-   port **5699**, data and config in `activitywatch-slop/` dirs, bundle id
+   port **5688** (not 5699: aw-tauri builds from 2024-04 to 2025-05 defaulted to it
+   and wrote it into their config), data and config in `activitywatch-slop/` dirs, bundle id
    `net.activitywatch.tauri-slop`, its own login-item name. It must never
    write to a standard install's data. Don't loosen this.
 3. **Privacy rule.** Anything that sends activity data (titles, URLs, app
@@ -29,7 +30,7 @@ properly reviewed PRs.
 
 | Dir | Upstream | Notes |
 |---|---|---|
-| `aw-server-rust/` | ActivityWatch/aw-server-rust | default port 5699, fallback profile `slop` |
+| `aw-server-rust/` | ActivityWatch/aw-server-rust | default port 5688, fallback profile `slop` |
 | `aw-webui/` | ActivityWatch/aw-webui | single copy; `aw-server-rust/aw-webui` and `aw-tauri/aw-webui` are symlinks to it |
 | `aw-webui/media/` | ActivityWatch/media | |
 | `aw-tauri/` | ActivityWatch/aw-tauri | uses `aw-server` / `aw-datastore` as **path** deps |
@@ -42,7 +43,7 @@ needs it.
 
 ```sh
 make build      # webui + aw-tauri (debug)
-make run        # starts the slop app/server on :5699 (profile slop)
+make run        # starts the slop app/server on :5688 (profile slop)
 make mirror     # one-way copy of prod (:5600) data into slop, incremental
 ```
 

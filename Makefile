@@ -1,6 +1,6 @@
 .PHONY: build build-webui build-tauri run mirror test smoke pull-upstream
 
-SLOP_PORT ?= 5699
+SLOP_PORT ?= 5688
 TAURI_BIN := aw-tauri/src-tauri/target/debug/aw-tauri
 
 build: build-webui build-tauri

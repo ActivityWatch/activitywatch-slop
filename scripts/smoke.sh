@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Smoke test: start the slop binary under a throwaway HOME, check that it
-# comes up as profile=slop on :5699 and serves the webui, then stop it.
+# comes up as profile=slop on :5688 and serves the webui, then stop it.
 set -euo pipefail
 BIN=${1:?usage: smoke.sh <aw-tauri binary>}
-PORT=${SLOP_PORT:-5699}
+PORT=${SLOP_PORT:-5688}
 TMPHOME=$(mktemp -d)
 trap 'kill "$PID" 2>/dev/null || true; rm -rf "$TMPHOME"' EXIT
 

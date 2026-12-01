@@ -780,7 +780,7 @@ impl Default for UserConfig {
             .collect();
 
         UserConfig {
-            port: 5699, // slop edition
+            port: 5688, // slop edition
             discovery_paths,
             // slop edition: mirror mode. No login item and no watchers by default;
             // data comes from scripts/mirror-prod.py. Opt in via config.toml.
@@ -1749,7 +1749,7 @@ mod tests {
     #[test]
     fn startup_file_read_uses_defaults_for_utf16_and_loads_utf8() {
         let mut config = UserConfig::default();
-        config.port = 5698;
+        config.port = 5699;
         let source = toml::to_string(&config).unwrap();
         for utf16 in [false, true] {
             let bytes: Vec<u8> = if utf16 {
@@ -1774,7 +1774,7 @@ mod tests {
             let preserved = std::fs::read(&path).unwrap();
             std::fs::remove_file(&path).unwrap();
             assert_eq!(malformed, utf16);
-            assert_eq!(loaded.port, if utf16 { 5699 } else { 5698 });
+            assert_eq!(loaded.port, if utf16 { 5688 } else { 5699 });
             assert_eq!(preserved, bytes, "loading must not rewrite the user's file");
         }
     }

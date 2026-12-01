@@ -173,7 +173,7 @@ fn default_port() -> u16 {
     if is_testing() {
         5666
     } else {
-        5699 // slop edition
+        5688 // slop edition
     }
 }
 
@@ -307,6 +307,6 @@ mod tests {
 
         assert!(paths.config_path.is_file());
         assert_eq!(config.address, "127.0.0.1");
-        assert_eq!(config.port, 5699); // slop edition default
+        assert_eq!(config.port, 5688); // slop edition default
     }
 }

@@ -28,7 +28,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 PROD_PORT = 5600
-SLOP_PORT = 5699
+SLOP_PORT = 5688
 CHUNK = timedelta(days=31)
 
 
