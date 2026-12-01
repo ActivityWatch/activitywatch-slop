@@ -1,5 +1,18 @@
 # ActivityWatch Slop Edition
 
+> [!WARNING]
+> **Experimental. Expect breakage.** This is not ActivityWatch. It is a
+> playground where features land without review, often written with AI
+> agents, and may be broken, half-finished or removed at any time. There are no
+> releases, no support and no migration promises. If you want to track your
+> time, use [ActivityWatch](https://activitywatch.net).
+>
+> It is built to stay out of the way of a normal install: its own profile
+> (`slop`), its own port (5688), its own data and config directories, its own
+> app identity, and no auto-updater. It never writes to your ActivityWatch
+> data. `scripts/mirror-prod.py` can copy your data *into* slop, read-only on
+> the ActivityWatch side.
+
 A fast and loose fork of ActivityWatch for experimenting quickly. Upstream
 modules are merged in as plain directories (git subtrees with full history), so
 one commit can change the server, the webui and the app together.
@@ -25,6 +38,10 @@ properly reviewed PRs.
 5. **No updater channel yet.** The Tauri updater is hard-disabled. Before slop
    builds are distributed, give slop its own endpoint and signing keypair. It
    must never consume the standard `latest.json`.
+   Code-signing and updater secrets, when they arrive, live only in a GitHub
+   Environment that is limited to release tags and needs a maintainer's
+   approval, never as plain repo secrets: anyone who can push to master can
+   read plain repo secrets from a workflow.
 
 ## Layout
 

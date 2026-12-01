@@ -29,9 +29,6 @@ Status: `idea`, `wip`, `live` (in slop, being dogfooded), `upstreamed`,
   sessions and infer the project from terminal titles, repo URLs and editor
   workspaces. Produces timesheets. `idea`
 - **exp(narrative): daily and weekly narrative summaries.** `idea`
-- **exp(goldfish): Goldfish retrieval.** When Goldfish is installed, talk to its
-  local stdio MCP (`goldfish-mcp`) to enrich timeline drill-downs (what was on
-  screen at T) and narratives. Optional and local only. `idea`
 - **exp(nudges): LLM-written focus and drift nudges** via aw-notify. Behind a
   flag. `idea`
 
