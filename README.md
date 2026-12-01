@@ -5,7 +5,9 @@
 > playground where features land without review, often written with AI
 > agents, and may be broken, half-finished or removed at any time. There are no
 > releases, no support and no migration promises. If you want to track your
-> time, use [ActivityWatch](https://activitywatch.net).
+> time, use [ActivityWatch](https://activitywatch.net)
+> ([ActivityWatch/activitywatch](https://github.com/ActivityWatch/activitywatch),
+> the main repo and release bundle).
 >
 > It is built to stay out of the way of a normal install: its own profile
 > (`slop`), its own port (5688), its own data and config directories, its own
@@ -13,7 +15,8 @@
 > data. `scripts/mirror-prod.py` can copy your data *into* slop, read-only on
 > the ActivityWatch side.
 
-A fast and loose fork of ActivityWatch for experimenting quickly. Upstream
+A fast and loose fork of [ActivityWatch](https://github.com/ActivityWatch/activitywatch)
+for experimenting quickly. Where upstream uses git submodules, the
 modules are merged in as plain directories (git subtrees with full history), so
 one commit can change the server, the webui and the app together.
 
