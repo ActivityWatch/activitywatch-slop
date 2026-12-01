@@ -12,7 +12,8 @@ Status: `idea`, `wip`, `live` (in slop, being dogfooded), `upstreamed`,
   `aw-webui/src/util/{experiments,telemetry}.ts`, `views/Lab.vue`; `aw-sync`
   never syncs this bucket type. New experiments: add a registry entry, set
   `meta: { experiment: id }` on the route, call `trackExperiment` for actions.
-  Find the commits with `git log --grep 'exp(telemetry)'`. `live`
+  Commits: [19721ca65](https://github.com/ActivityWatch/activitywatch-slop/commit/19721ca65d7fd822a3ee57d1ec41fbb3478660f1),
+  [c986c9cac](https://github.com/ActivityWatch/activitywatch-slop/commit/c986c9cac7a474a8f4a7fb0e194aebe8da153984). `live`
 
 ## 1. AI
 
