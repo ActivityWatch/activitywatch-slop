@@ -135,10 +135,15 @@ export default {
     async toggle(id: string, enabled: boolean) {
       this.saving = true;
       try {
-        // Record before saving, so switching telemetry off is itself recorded.
-        trackExperiment('telemetry', 'toggle', { target: id, enabled });
-        await flush();
+        // Switching telemetry itself off must be recorded before it takes effect,
+        // and switching it on only after: events are dropped while it is off.
+        const record = () => trackExperiment('telemetry', 'toggle', { target: id, enabled });
+        if (!enabled) {
+          record();
+          await flush();
+        }
         await useSettingsStore().setExperiment(id, enabled);
+        if (enabled) record();
         await this.loadUsage();
       } catch (e) {
         console.error(e);
