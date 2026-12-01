@@ -823,6 +823,47 @@ mod sync_tests {
         assert!(buckets_src.len() == buckets_dest.len());
     }
 
+    /// exp(telemetry): local usage analytics must never leave the machine, not
+    /// even when the sync spec asks for the bucket by name.
+    #[test]
+    fn test_local_only_buckets_are_not_synced() {
+        let state = init_teststate();
+        let shared = create_bucket(&state.ds_src, 0);
+        let bucket: Bucket = serde_json::from_str(
+            r#"{
+            "id": "aw-slop-telemetry_device-0",
+            "type": "slop.telemetry",
+            "hostname": "device-0",
+            "client": "aw-webui"
+        }"#,
+        )
+        .unwrap();
+        state.ds_src.create_bucket(&bucket).unwrap();
+        create_events(&state.ds_src, &bucket.id, 2);
+
+        let spec = SyncSpec {
+            buckets: Some(vec![bucket.id.clone(), shared.clone()]),
+            ..SyncSpec::default()
+        };
+        for spec in [SyncSpec::default(), spec] {
+            let reports = aw_sync::sync_datastores(
+                &state.ds_src,
+                &state.ds_dest,
+                true,
+                Some("device-0"),
+                &spec,
+            )
+            .unwrap();
+            assert_eq!(reports.len(), 1, "only the ordinary bucket is synced");
+            assert!(state
+                .ds_dest
+                .get_buckets()
+                .unwrap()
+                .keys()
+                .all(|id| !id.contains("telemetry")));
+        }
+    }
+
     #[test]
     fn test_sync_datastores_returns_new_event_counts() {
         let state = init_teststate();

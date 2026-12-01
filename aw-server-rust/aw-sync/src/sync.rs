@@ -804,6 +804,14 @@ pub(crate) fn is_synced_bucket_id(id: &str) -> bool {
     id.contains("-synced-from-")
 }
 
+/// Bucket type of the webui's local usage analytics (exp(telemetry)).
+const LOCAL_ONLY_BUCKET_TYPE: &str = "slop.telemetry";
+
+/// Whether a bucket must stay on this machine, whatever the sync spec selects.
+fn is_local_only_bucket(bucket: &Bucket) -> bool {
+    bucket._type == LOCAL_ONLY_BUCKET_TYPE
+}
+
 /// Syncs all buckets from `ds_from` to `ds_to` with `-synced` appended to the ID of the destination bucket.
 ///
 /// Buckets that were themselves synced from another host are skipped in both
@@ -847,6 +855,8 @@ pub fn sync_datastores(
                 true
             }
         })
+        // Local-only buckets are never exchanged, even if listed explicitly.
+        .filter(|tup| !is_local_only_bucket(tup.1))
         // Only filter buckets if specific bucket IDs are provided
         .filter(|tup| {
             let bucket = &tup.1;

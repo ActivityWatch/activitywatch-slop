@@ -5,15 +5,14 @@ Status: `idea`, `wip`, `live` (in slop, being dogfooded), `upstreamed`,
 
 ## 0. Infrastructure (do first)
 
-- **exp(telemetry): local product analytics.** AW today only knows which page
-  was open and for how long, through window titles. The webui should log
-  structured events (`page_view`, `action`, `experiment`, props) into a local
-  `aw-slop-telemetry_<host>` bucket, along with an experiment registry and a
-  **Lab** page: experiments, feature-flag toggles, and usage per experiment
-  (opens, actions, last used). This is the signal for what to upstream.
-  Self-hosted PostHog is heavy (ClickHouse and more) and overkill for a handful
-  of users. Revisit if slop gets outside users or needs funnels and session
-  replay. `idea`
+- **exp(telemetry): local product analytics.** The webui records `page_view`
+  and `experiment_used` events into a local `aw-slop-telemetry_<host>` bucket
+  (type `slop.telemetry`), and the **Lab** page (`#/lab`, under Tools) lists
+  experiments with an on/off toggle and 30 days of usage per experiment. Code:
+  `aw-webui/src/util/{experiments,telemetry}.ts`, `views/Lab.vue`; `aw-sync`
+  never syncs this bucket type. New experiments: add a registry entry, set
+  `meta: { experiment: id }` on the route, call `trackExperiment` for actions.
+  Find the commits with `git log --grep 'exp(telemetry)'`. `live`
 
 ## 1. AI
 
