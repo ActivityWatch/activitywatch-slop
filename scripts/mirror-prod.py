@@ -11,7 +11,7 @@ Buckets that exist only in slop (e.g. experiment telemetry) are never touched.
 
     scripts/mirror-prod.py                    # full history, all buckets
     scripts/mirror-prod.py --since 90d        # first import, last 90 days only
-    scripts/mirror-prod.py --buckets aw-watcher-window_erb-m2.localdomain
+    scripts/mirror-prod.py --buckets aw-watcher-window_myhost
     AW_PROD_APIKEY=... scripts/mirror-prod.py # if prod requires an API key
 """
 
