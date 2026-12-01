@@ -20,9 +20,10 @@ Status: `idea`, `wip`, `live` (in slop, being dogfooded), `upstreamed`,
 - **exp(autocat): auto-categorization.** Take the top uncategorized time, have
   an LLM propose regex rules, preview what each rule would match, and let the
   user accept or reject. Related: activitywatch#1439 and #1440. `idea`
-- **exp(mcp): an AW MCP server in aw-server-rust.** Tools for buckets, events,
-  queries and category time, so Claude Code, gptme and Bob can answer "what was
-  I doing". `idea`
+- **exp(mcp): AW for agents.** An MCP server already exists (`aw-mcp`,
+  Python, stdio; not yet published). Reuse it rather than writing a second one. A slop
+  experiment here would only make sense as the server advertising or serving
+  it, so agents need no extra setup. `idea`
 - **exp(nlquery): natural-language queries** that compile to query2 and show a
   chart. Reached from the Cmd-K palette. `idea`
 - **exp(sessions): session and project inference.** Cluster events into work
