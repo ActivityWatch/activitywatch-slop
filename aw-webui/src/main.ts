@@ -28,6 +28,9 @@ import { i18n } from './i18n';
 // Sets up the routing and the base app (using vue-router)
 import router from './route';
 
+// exp(telemetry): local usage events
+import { installTelemetry } from './util/telemetry';
+
 // Sets up the pinia store
 import pinia from './stores';
 
@@ -96,6 +99,9 @@ new Vue({
   render: h => h(App),
   pinia,
 });
+
+// After Vue init: events are gated on the settings store.
+installTelemetry(router);
 
 // Set the $aw global
 Vue.prototype.$aw = getClient();

@@ -45,6 +45,9 @@ mixin navTools(desktop)
       div.d-inline.px-2.px-lg-1
         icon(name="tools")
         | {{ $t('nav.tools') }}
+    b-dropdown-item(to="/lab" data-testid="nav-lab")
+      icon(name="flask")
+      | Lab
     b-dropdown-item(to="/search")
       icon(name="search")
       | {{ $t('nav.search') }}
@@ -181,6 +184,7 @@ div(:class="{'fixed-top-padding': fixedTopMenu}")
 <script lang="ts">
 // only import the icons you use to reduce bundle size
 import 'vue-awesome/icons/calendar-day';
+import 'vue-awesome/icons/flask';
 import 'vue-awesome/icons/briefcase';
 import 'vue-awesome/icons/dollar-sign';
 import 'vue-awesome/icons/calendar-week';

@@ -23,6 +23,7 @@ const Search = () => import('./views/Search.vue');
 const Report = () => import('./views/Report.vue');
 const TimespiralView = () => import('./views/TimespiralView.vue');
 const Dev = () => import('./views/Dev.vue');
+const Lab = () => import('./views/Lab.vue');
 const Graph = () => import('./views/Graph.vue');
 const NotFound = () => import('./views/NotFound.vue');
 
@@ -85,6 +86,8 @@ const router = new VueRouter({
     { path: '/search', component: Search },
     { path: '/graph', component: Graph },
     { path: '/dev', component: Dev },
+    // exp(telemetry): experiment registry and usage
+    { path: '/lab', component: Lab, meta: { experiment: 'telemetry' } },
     // NOTE: Will break with Vue 3: https://stackoverflow.com/questions/40193634/vue-router-redirect-on-page-not-found-404/64186073#64186073
     {
       path: '*',

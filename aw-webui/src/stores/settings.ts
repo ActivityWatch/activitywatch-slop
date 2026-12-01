@@ -110,6 +110,9 @@ interface State {
   // prompts; it is never verified, and nothing is sent anywhere when it is set.
   supporter: boolean;
 
+  // exp(*): explicit Lab page on/off choices, keyed by experiment id.
+  experiments: Record<string, boolean>;
+
   // Set to true if settings loaded
   _loaded: boolean;
   // Keys that were actually present in storage (server or localStorage) on load.
@@ -175,6 +178,8 @@ export const useSettingsStore = defineStore('settings', {
     multideviceHostOrder: [],
 
     supporter: false,
+
+    experiments: {},
 
     _loaded: false,
     _storedKeys: [],
@@ -276,6 +281,7 @@ export const useSettingsStore = defineStore('settings', {
           key == 'saved_queries' ||
           key == 'category_builder_ignored_words' ||
           key == 'multideviceHostOrder' ||
+          key == 'experiments' ||
           key == 'alerts';
         try {
           if (isJsonKey) {
@@ -316,6 +322,11 @@ export const useSettingsStore = defineStore('settings', {
         _loaded: true,
         _storedKeys: Object.keys(storage),
       });
+      // $patch merges objects key by key, and Vue 2 does not observe keys added that
+      // way: replace the map so flag changes re-render.
+      if (storage.experiments) {
+        this.experiments = { ...(storage.experiments as Record<string, boolean>) };
+      }
 
       const localeFromServer = 'locale' in server_settings;
       const localeFromLocalStorage = localStorage.getItem('locale') != null;
@@ -409,6 +420,17 @@ export const useSettingsStore = defineStore('settings', {
 
       // After save, reload
       await this.load({ save: false });
+    },
+    async setExperiment(id: string, enabled: boolean) {
+      await this.ensureLoaded();
+      const previous = this.experiments;
+      this.experiments = { ...previous, [id]: enabled };
+      try {
+        await this.save(['experiments']);
+      } catch (error) {
+        this.experiments = previous;
+        throw error;
+      }
     },
     async update(new_state: Record<string, any>) {
       console.log('Updating state', new_state);
