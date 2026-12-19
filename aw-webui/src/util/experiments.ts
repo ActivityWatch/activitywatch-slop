@@ -22,6 +22,15 @@ export const EXPERIMENTS: Experiment[] = [
     status: 'live',
     defaultEnabled: true,
   },
+  {
+    id: 'today',
+    name: 'Today',
+    description:
+      'One dense page for the current day: active time, top apps, titles, domains and ' +
+      'categories, and a timeline strip. Every row opens the Activity view for that day.',
+    status: 'live',
+    defaultEnabled: true,
+  },
 ];
 
 /** Stored flags only hold explicit choices, so a changed default still applies. */

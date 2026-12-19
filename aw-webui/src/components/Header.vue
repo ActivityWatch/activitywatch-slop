@@ -2,6 +2,12 @@
 //- Navigation entries are defined once and rendered twice: inline in the
 //- desktop navbar, and in the phone drawer below the lg breakpoint.
 mixin navMain
+  // exp(today): one-page overview of the current day
+  b-nav-item(v-if="todayEnabled" to="/today" data-testid="nav-today")
+    div.px-2.px-lg-1
+      icon(name="sun")
+      | Today
+
   // If only a single view (the default) is available
   b-nav-item(v-if="activityViews && activityViews.length === 1", v-for="view in activityViews", :key="view.name", :to="view.pathUrl")
     div.px-2.px-lg-1
@@ -184,6 +190,7 @@ div(:class="{'fixed-top-padding': fixedTopMenu}")
 <script lang="ts">
 // only import the icons you use to reduce bundle size
 import 'vue-awesome/icons/calendar-day';
+import 'vue-awesome/icons/sun';
 import 'vue-awesome/icons/flask';
 import 'vue-awesome/icons/briefcase';
 import 'vue-awesome/icons/dollar-sign';
@@ -217,6 +224,7 @@ import { useSettingsStore } from '~/stores/settings';
 import { useBucketsStore } from '~/stores/buckets';
 import { IBucket } from '~/util/interfaces';
 import { ALL_DEVICES, formatHostParam } from '~/util/multidevice';
+import { isExperimentEnabled } from '~/util/experiments';
 import { connectNativeBridge, NATIVE_MENU_ACTIONS, NativeBridge } from '~/util/nativeBridge';
 
 export default {
@@ -237,7 +245,10 @@ export default {
     };
   },
   computed: {
-    ...mapState(useSettingsStore, ['devmode']),
+    ...mapState(useSettingsStore, ['devmode', 'experiments']),
+    todayEnabled(): boolean {
+      return isExperimentEnabled(this.experiments, 'today');
+    },
     nativeMenuActions() {
       return NATIVE_MENU_ACTIONS.filter(a => this.nativeActions.includes(a.id));
     },
