@@ -36,7 +36,14 @@ Status: `idea`, `wip`, `live` (in slop, being dogfooded), `upstreamed`,
 ## 2. UI
 
 - **exp(today): a one-page Today overview** with drill-down, replacing the
-  Activity tab maze. Dense, with monospace accents. `idea`
+  Activity tab maze. `#/today` (nav, next to Activity) shows the current day for
+  this host: active time (same query as the Activity view's Time active), top
+  apps, titles, domains and categories, and an active-time strip. Every row
+  opens the Activity view for that day (categories pre-filtered) and counts as
+  a Lab action, tagged only with the section name. Code:
+  `aw-webui/src/views/Today.vue`. Metric: Today opens vs Activity page views, and
+  drill-downs per open.
+  Commit: [50c1185d3](https://github.com/ActivityWatch/activitywatch-slop/commit/50c1185d32f4c160b7fab832b20b4f20fb10839d). `live`
 - **exp(timeline): timeline performance and rewrite.** `idea`
 - **exp(cmdk): a Cmd-K palette** for navigation and queries. `idea`
 - **exp(cateditor): a category editor** with live match preview and switchable
